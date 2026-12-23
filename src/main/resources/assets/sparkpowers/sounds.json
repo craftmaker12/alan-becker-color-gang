@@ -1,0 +1,4 @@
+{
+  "awakened": { "sounds": [ "sparkpowers:awakened" ] },
+  "fire_shoot": { "sounds": [ "sparkpowers:fire_shoot" ] }
+}

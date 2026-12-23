@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "com.example.sparkpowers.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "PlayerEntityRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "refmap": "alan-becker-refmap.json"
+}

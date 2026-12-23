@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " R ",
+    "PBP",
+    " R "
+  ],
+  "key": {
+    "R": { "item": "minecraft:redstone" },
+    "P": { "item": "minecraft:blaze_powder" },
+    "B": { "item": "minecraft:blaze_rod" }
+  },
+  "result": { "item": "sparkpowers:ability", "count": 1 }
+}
