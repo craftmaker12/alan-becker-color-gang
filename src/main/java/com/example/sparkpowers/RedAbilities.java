@@ -46,7 +46,7 @@ public class RedAbilities {
             ModelPartBuilder.create()
                 .uv(0, 0).cuboid(-1.0F, -25.9946F, -5.0F, 2.0F, 1.9891F, 10.0F, Dilation.NONE)
                 .uv(0, 0).cuboid(-1.0F, -30.0F, -0.9946F, 2.0F, 10.0F, 1.9891F, Dilation.NONE),
-            ModelTransform.of(0.0F, 22.0F, 0.0F, 0.0F, 1.5708F, 0.0F));
+            ModelTransform.of(0.0F, 21.0F, 0.0F, 0.0F, 1.5708F, 0.0F));
         h.addChild("hexadecagon_r1",
             ModelPartBuilder.create()
                 .uv(0, 0).cuboid(-1.0F, -5.0F, -0.9946F, 2.0F, 10.0F, 1.9891F, Dilation.NONE)

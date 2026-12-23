@@ -86,6 +86,7 @@ public abstract class PlayerEntityRendererMixin {
         this.sparkpowers$model.isDarkLord = info.type() == PowerType.UMBREX;
         this.sparkpowers$model.isRed = info.type() == PowerType.RED;
         this.sparkpowers$model.isYellow = info.type() == PowerType.YELLOW;
+        this.sparkpowers$model.isRed = info.type() == PowerType.RED;
         this.sparkpowers$model.isBlue = info.type() == PowerType.BLUE;
         this.sparkpowers$model.isGreen = info.type() == PowerType.GREEN;
         this.sparkpowers$model.isKing = info.type() == PowerType.KING;

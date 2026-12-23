@@ -150,10 +150,16 @@ extends EntityModel<AbstractClientPlayerEntity> {
             this.rightLeg.visible = true;
             this.leftLeg.visible = true;
         }
+                boolean cursorFormNow = this.isYellow && this.awakened;
+        this.body.visible = !cursorFormNow;
+        this.rightArm.visible = !cursorFormNow;
+        this.leftArm.visible = !cursorFormNow;
+        this.rightLeg.visible = !cursorFormNow;
+        this.leftLeg.visible = !cursorFormNow;
         if (this.isAgent) {
             this.solidHead.render(m, v, l, o, r, g, b, a);
         } else {
-            if (this.isYellow && this.awakened) { CURSOR_3D.render(m, v, 0xF000F0, o, 1.0F, 1.0F, 1.0F, 1.0F); } else if (this.isRed || this.isYellow || this.isBlue || this.isGreen) { RED_HEAD.render(m, v, l, o, r, g, b, a); if (this.isRed && this.awakened) { HEROBRINE_EYES.render(m, v, 0xF000F0, o, 1.0F, 1.0F, 1.0F, 1.0F); } } else
+            if (this.isYellow && this.awakened) { this.head.visible = false; this.solidHead.visible = false; CURSOR_3D.render(m, v, 0xF000F0, o, 1.0F, 1.0F, 1.0F, 1.0F); } else if (this.isRed || this.isYellow || this.isBlue || this.isGreen) { RED_HEAD.render(m, v, l, o, r, g, b, a); if (this.isRed && this.awakened) { HEROBRINE_EYES.render(m, v, 0xF000F0, o, 1.0F, 1.0F, 1.0F, 1.0F); } } else
         this.head.render(m, v, l, o, r, g, b, a);
             if (this.awakened) {
                 this.awakenedEyes.visible = true;
