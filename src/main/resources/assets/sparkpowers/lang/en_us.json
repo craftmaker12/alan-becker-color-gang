@@ -6,5 +6,7 @@
   "entity.sparkpowers.glitch_spider": "ViraBot Spider",
   "item.sparkpowers.command_staff": "Command Block Staff",
   "item.sparkpowers.icon_staff": "Minecraft Icon Staff",
-  "item.sparkpowers.note_staff": "Note Block Staff"
+  "item.sparkpowers.note_staff": "Note Block Staff",
+  "entity.sparkpowers.ballista_boss": "Ballista Boss",
+  "item.sparkpowers.ballista_spawn_egg": "Ballista Boss Spawn Egg"
 }

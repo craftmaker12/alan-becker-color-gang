@@ -68,6 +68,8 @@ implements ModInitializer {
     public static SoundEvent AWAKENED_SOUND;
     public static SoundEvent FIRE_SOUND;
     public static EntityType<GlitchSpiderEntity> GLITCH_SPIDER;
+    public static EntityType<com.example.sparkpowers.entity.BallistaBossEntity> BALLISTA_BOSS;
+    public static Item BALLISTA_EGG;
 
     public static Identifier id(String path) {
         return new Identifier(MOD_ID, path);
@@ -85,6 +87,9 @@ implements ModInitializer {
         ALAN_CURSOR = (Item)Registry.register((Registry)Registries.ITEM, (Identifier)SparkPowers.id("alan_cursor"), (Object)((Object)new AlanCursorItem(new Item.Settings().maxCount(1))));
         GLITCH_SPIDER = (EntityType)Registry.register((Registry)Registries.ENTITY_TYPE, (Identifier)SparkPowers.id("glitch_spider"), (Object)FabricEntityTypeBuilder.create((SpawnGroup)SpawnGroup.MONSTER, GlitchSpiderEntity::new).dimensions(EntityDimensions.fixed((float)1.4f, (float)0.9f)).build());
         FabricDefaultAttributeRegistry.register(GLITCH_SPIDER, (DefaultAttributeContainer.Builder)GlitchSpiderEntity.createAttributes());
+        BALLISTA_BOSS = Registry.register(Registries.ENTITY_TYPE, SparkPowers.id("ballista_boss"), FabricEntityTypeBuilder.create(SpawnGroup.MONSTER, com.example.sparkpowers.entity.BallistaBossEntity::new).dimensions(EntityDimensions.fixed(0.8f, 2.0f)).build());
+        FabricDefaultAttributeRegistry.register(BALLISTA_BOSS, com.example.sparkpowers.entity.BallistaBossEntity.createAttributes());
+        BALLISTA_EGG = Registry.register(Registries.ITEM, SparkPowers.id("ballista_spawn_egg"), new net.minecraft.item.SpawnEggItem(BALLISTA_BOSS, 0x1e1e24, 0xd62828, new Item.Settings()));
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).register(entries -> {
             entries.add((ItemConvertible)SELECTOR);
             entries.add((ItemConvertible)ABILITY);
@@ -92,6 +97,7 @@ implements ModInitializer {
             entries.add((ItemConvertible)COMMAND_STAFF);
             entries.add((ItemConvertible)ICON_STAFF);
             entries.add((ItemConvertible)NOTE_STAFF);
+            entries.add((ItemConvertible)BALLISTA_EGG);
             entries.add((ItemConvertible)ALAN_CURSOR);
         });
         ServerTickEvents.END_SERVER_TICK.register(Powers::tick);

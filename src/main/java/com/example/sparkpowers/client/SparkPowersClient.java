@@ -34,6 +34,7 @@ implements ClientModInitializer {
     private static final Identifier TEX = SparkPowers.id("textures/entity/glitch_spider.png");
 
     public void onInitializeClient() {
+        net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(SparkPowers.BALLISTA_BOSS, BallistaBossRenderer::new);
         EntityModelLayerRegistry.registerModelLayer((EntityModelLayer)VoltixModel.LAYER, VoltixModel::getTexturedModelData);
         EntityRendererRegistry.register(SparkPowers.GLITCH_SPIDER, ctx -> new SpiderEntityRenderer<GlitchSpiderEntity>(ctx){
 
