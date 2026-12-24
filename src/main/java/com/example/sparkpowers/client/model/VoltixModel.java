@@ -119,17 +119,16 @@ extends EntityModel<AbstractClientPlayerEntity> {
             CURSOR_3D.yaw = (float)Math.sin(pr * 0.12F) * 0.25F;
             CURSOR_3D.pitch = (float)Math.cos(pr * 0.15F) * 0.2F;
         }
+        this.body.pitch = 0.0F;
         if (p.handSwinging && !p.getMainHandStack().isOf(SparkPowers.SELECTOR)) {
             float swing = (float)Math.sin(p.handSwingProgress * Math.PI);
-            this.rightArm.pitch -= swing * 1.45F;
-            this.leftArm.pitch += swing * 0.75F;
-            this.rightLeg.pitch -= swing * 1.15F;
-            this.leftLeg.pitch += swing * 0.55F;
-            this.body.pitch += swing * 0.25F;
-        } else if (p.isSprinting()) {
-            this.body.pitch += 0.28F;
-            this.rightArm.pitch += 0.35F;
-            this.leftArm.pitch += 0.35F;
+            this.rightArm.pitch = -swing * 1.35F;
+            this.leftArm.pitch = swing * 0.55F;
+            this.rightLeg.pitch = -swing * 0.85F;
+            this.leftLeg.pitch = swing * 0.45F;
+            this.body.pitch = swing * 0.12F;
+        } else if (p.isSprinting() && p.isOnGround()) {
+            this.body.pitch = 0.14F;
         }
     }
 
