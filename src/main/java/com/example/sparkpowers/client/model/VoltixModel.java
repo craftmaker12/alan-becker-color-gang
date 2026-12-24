@@ -119,7 +119,7 @@ extends EntityModel<AbstractClientPlayerEntity> {
             CURSOR_3D.yaw = (float)Math.sin(pr * 0.12F) * 0.25F;
             CURSOR_3D.pitch = (float)Math.cos(pr * 0.15F) * 0.2F;
         }
-        if (p.handSwinging) {
+        if (p.handSwinging && !p.getMainHandStack().isOf(SparkPowers.SELECTOR)) {
             float swing = (float)Math.sin(p.handSwingProgress * Math.PI);
             this.rightArm.pitch -= swing * 1.45F;
             this.leftArm.pitch += swing * 0.75F;
@@ -156,6 +156,8 @@ extends EntityModel<AbstractClientPlayerEntity> {
         this.leftArm.visible = !cursorFormNow;
         this.rightLeg.visible = !cursorFormNow;
         this.leftLeg.visible = !cursorFormNow;
+        this.head.visible = true;
+        this.solidHead.visible = true;
         if (this.isAgent) {
             this.solidHead.render(m, v, l, o, r, g, b, a);
         } else {
@@ -168,6 +170,7 @@ extends EntityModel<AbstractClientPlayerEntity> {
                 this.awakenedEyes.render(m, v, 0xF000F0, o, r, g, b, a);
                 m.pop();
             }
+        }
         this.body.render(m, v, l, o, r, g, b, a);
         this.rightArm.render(m, v, l, o, r, g, b, a);
         if (this.isDarkLord) {
@@ -180,7 +183,6 @@ extends EntityModel<AbstractClientPlayerEntity> {
         this.leftArm.render(m, v, l, o, r, g, b, a);
         this.rightLeg.render(m, v, l, o, r, g, b, a);
         this.leftLeg.render(m, v, l, o, r, g, b, a);
-    }
 }
 
 }
